@@ -1,8 +1,8 @@
-﻿using GeoBaseSearch.Infrastructure.Models;
+﻿using GeoBaseSearch.Infrastructure.DataAccess.Abstract;
 
 namespace GeoBaseSearch.Infrastructure.DataAccess.Abstract;
 
 public interface IGeoBaseLoader
 {
-	GeoBaseModel Load(string geoBaseFilePath);
+	IGeoBaseImage Load(string geoBaseFilePath);
 }

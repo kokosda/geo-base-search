@@ -14,7 +14,6 @@ namespace GeoBaseSearch.Infrastructure.DependencyInjection
 		{
 			serviceCollection.AddSingleton<IInMemoryDatabase, InMemoryDatabase>();
 			serviceCollection.AddSingleton<IGeoBaseLoader, GeoBaseFileLoader>();
-			serviceCollection.AddSingleton<IGeoBaseImageParser, GeoBaseImageParser>();
 			serviceCollection.AddSingleton<IIpAddressConverter, IpAddressConverter>();
 			serviceCollection.AddSingleton<ILocationRepository, LocationInMemoryRepository>();
 
