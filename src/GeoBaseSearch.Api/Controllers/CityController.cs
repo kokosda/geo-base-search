@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GeoBaseSearch.Api.Controllers;
 
 [Route("api/v1/city")]
+[Route("city")] // spec-compatible route: GET /city/locations
 [ApiController]
 public sealed class CityController : ControllerBase
 {

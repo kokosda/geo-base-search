@@ -139,7 +139,7 @@ public sealed class GeoBaseImageParser : IGeoBaseImageParser
 		{
 			if (geoBaseImage[i] == 0)
 			{
-				chars = chars.Slice(0, i - shift + 1);
+				chars = chars.Slice(0, i - shift);
 				break;
 			}
 

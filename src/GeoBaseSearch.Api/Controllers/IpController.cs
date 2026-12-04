@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace GeoBaseSearch.Api.Controllers;
 
 [Route("api/v1/ip")]
+[Route("ip")] // spec-compatible route: GET /ip/location
 [ApiController]
 public sealed class IpController : ControllerBase
 {

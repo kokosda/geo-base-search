@@ -18,3 +18,17 @@ div {
 footer {
     margin-top: 100px;
 }
+
+/* Two-part page layout: switching menu on the left, selected screen on the right. */
+.page-layout {
+    display: flex;
+    align-items: flex-start;
+}
+
+.menu {
+    flex: 0 0 220px;
+}
+
+#LocationPage {
+    flex: 1;
+}

@@ -13,6 +13,16 @@ public sealed class IpAddressConverter : IIpAddressConverter
 	{
 		var result = new ResponseContainerWithValue<uint>();
 
+		// IPAddress.TryParse accepts shortened forms like "152.15.12" (interpreted as 152.15.0.12),
+		// so the exact four dotted parts are required for a valid IP v4 address string.
+		var ipParts = ipAddressString.Split('.');
+
+		if (ipParts.Length != IPV4_SECTIONS_COUNT)
+		{
+			result.AddErrorMessage($"Provided value {ipAddressString} can not be converted to IP address.");
+			return result;
+		}
+
 		if (!IPAddress.TryParse(ipAddressString, out var ipAddress))
 		{
 			result.AddErrorMessage($"Provided value {ipAddressString} can not be converted to IP address.");

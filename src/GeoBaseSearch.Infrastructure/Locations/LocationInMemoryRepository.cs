@@ -49,7 +49,7 @@ public sealed class LocationInMemoryRepository : ILocationRepository
 
 		var ipAddressIntervalFound = ipAddressIntervals[ipAddressIntervalPosition];
 
-		if (ipAddressIntervalFound.Location?.City.Equals(city, StringComparison.InvariantCulture) == false)
+		if (ipAddressIntervalFound.Location?.City.Equals(city, StringComparison.Ordinal) == false)
 			return Task.FromResult(Array.Empty<Location?>());
 
 		var matchingPositionsRange = GetCityMatchingPositionsRange(ipAddressIntervalPosition, ipAddressIntervals, city);
@@ -98,7 +98,7 @@ public sealed class LocationInMemoryRepository : ILocationRepository
 		while (start < end)
 		{
 			var mid = (start + end) / 2;
-			var stringComparisonResult = string.Compare(cityName, ipAddressIntervals[mid].Location?.City, StringComparison.InvariantCulture);
+			var stringComparisonResult = string.Compare(cityName, ipAddressIntervals[mid].Location?.City, StringComparison.Ordinal);
 
 			if (stringComparisonResult < 0)
 				end = mid;
@@ -121,7 +121,7 @@ public sealed class LocationInMemoryRepository : ILocationRepository
 
 		for (var i = ipAddressIntervalPosition - 1; i >= 0; i--)
 		{
-			if (ipAddressIntervals[i].Location?.City.Equals(city, StringComparison.InvariantCulture) == false)
+			if (ipAddressIntervals[i].Location?.City.Equals(city, StringComparison.Ordinal) == false)
 				break;
 
 			firstMatchingPosition = i;
@@ -131,7 +131,7 @@ public sealed class LocationInMemoryRepository : ILocationRepository
 
 		for (var i = ipAddressIntervalPosition + 1; i < ipAddressIntervals.Length; i++)
 		{
-			if (ipAddressIntervals[i].Location?.City.Equals(city, StringComparison.InvariantCulture) == false)
+			if (ipAddressIntervals[i].Location?.City.Equals(city, StringComparison.Ordinal) == false)
 				break;
 
 			lastMatchingPosition = i;

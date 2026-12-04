@@ -29,9 +29,11 @@
 	render() {
 		var result =
 `
-			${this.menu.render()}
-			<div id="LocationPage">
-				${this.renderLocationPage(this.menu.getState())}
+			<div class="page-layout">
+				${this.menu.render()}
+				<div id="LocationPage">
+					${this.renderLocationPage(this.menu.getState())}
+				</div>
 			</div>
 `
 		return result;

@@ -53,7 +53,7 @@ public sealed class GeoBaseImageParserTests
 		foreach (var ipAddressInterval in result.IpAddressIntervalsSortedByCityName.Skip(1))
 		{
 			Assert.IsNotNull(ipAddressInterval);
-			Assert.That(string.Compare(ipAddressInterval.Location?.City, prevIpAddressInterval.Location?.City, StringComparison.InvariantCulture), Is.GreaterThanOrEqualTo(0));
+			Assert.That(string.Compare(ipAddressInterval.Location?.City, prevIpAddressInterval.Location?.City, StringComparison.Ordinal), Is.GreaterThanOrEqualTo(0));
 
 			prevIpAddressInterval = ipAddressInterval;
 		}
